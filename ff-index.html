@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fútbol Dashboard Interactivo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+    header { background: #004080; color: white; padding: 15px; text-align: center; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; background: #0066cc; }
+    nav a { color: white; padding: 12px 20px; text-decoration: none; transition: 0.3s; }
+    nav a:hover { background: #004080; }
+    main { padding: 20px; max-width: 1200px; margin: auto; }
+    section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 15px; color: #004080; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th, td { padding: 10px; text-align: center; border: 1px solid #ccc; }
+    th { background: #004080; color: white; }
+    tr:nth-child(even) { background: #f7f7f7; }
+    tr:hover { background: #e0f0ff; }
+    .editable { background: #eef; }
+    .important { color: red; font-weight: bold; }
+    input[type="text"] { padding: 5px; margin: 10px 0; width: 100%; border-radius: 5px; border: 1px solid #ccc; }
+    #guardar { padding: 10px 20px; background: #004080; color: white; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+    #guardar:hover { background: #0066cc; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Fútbol Dashboard Interactivo</h1>
+</header>
+
+<nav>
+    <a href="#equipos">Equipos</a>
+    <a href="#jugadores">Jugadores</a>
+    <a href="#clasificacion">Clasificación</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#estadisticas">Gráficos</a>
+    <a href="#noticias">Noticias</a>
+</nav>
+
+<main>
+    <button id="guardar">💾 Guardar cambios</button>
+
+    <!-- Equipos -->
+    <section id="equipos">
+        <h2>Equipos</h2>
+        <table contenteditable="true" class="editable" id="tabla-equipos">
+            <tr>
+                <th>Equipo</th><th>País</th><th>Fundación</th><th>Estadio</th><th>Historia</th>
+            </tr>
+            <tr>
+                <td>FC Barcelona</td><td>España</td><td>1899</td><td>Camp Nou</td><td>Estilo tiki-taka y múltiples títulos europeos.</td>
+            </tr>
+            <tr>
+                <td>Manchester United</td><td>Inglaterra</td><td>1878</td><td>Old Trafford</td><td>Uno de los clubes más exitosos de Inglaterra.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Jugadores -->
+    <section id="jugadores">
+        <h2>Jugadores</h2>
+        <input type="text" id="filtro-jugadores" placeholder="Filtrar por nombre, equipo o posición...">
+        <table contenteditable="true" class="editable" id="tabla-jugadores">
+            <tr>
+                <th>Nombre</th><th>Equipo</th><th>Posición</th><th>Edad</th><th>Nacionalidad</th><th>Goles</th><th>Asistencias</th>
+            </tr>
+            <tr><td>Lionel Messi</td><td>Inter Miami</td><td>Delantero</td><td>36</td><td>Argentina</td><td>30</td><td>12</td></tr>
+            <tr><td>Cristiano Ronaldo</td><td>Al Nassr</td><td>Delantero</td><td>38</td><td>Portugal</td><td>25</td><td>8</td></tr>
+            <tr><td>Kylian Mbappé</td><td>PSG</td><td>Delantero</td><td>26</td><td>Francia</td><td>28</td><td>10</td></tr>
+        </table>
+    </section>
+
+    <!-- Clasificación -->
+    <section id="clasificacion">
+        <h2>Clasificación de la Liga</h2>
+        <table contenteditable="true" class="editable" id="tabla-clasificacion">
+            <tr><th>Pos</th><th>Equipo</th><th>Puntos</th><th>Victorias</th><th>Empates</th><th>Derrotas</th><th>GF</th><th>GC</th><th>DIF</th></tr>
+            <tr><td>1</td><td>Real Madrid</td><td>72</td><td>23</td><td>3</td><td>2</td><td>65</td><td>20</td><td>45</td></tr>
+            <tr><td>2</td><td>Barcelona</td><td>70</td><td>22</td><td>4</td><td>2</td><td>60</td><td>25</td><td>35</td></tr>
+        </table>
+    </section>
+
+    <!-- Ranking Goleadores -->
+    <section id="ranking">
+        <h2>Ranking de Goleadores</h2>
+        <table contenteditable="true" class="editable" id="tabla-ranking">
+            <tr><th>Pos</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr>
+            <tr><td>1</td><td>Lionel Messi</td><td>Inter Miami</td><td>30</td></tr>
+            <tr><td>2</td><td>Kylian Mbappé</td><td>PSG</td><td>28</td></tr>
+            <tr><td>3</td><td>Cristiano Ronaldo</td><td>Al Nassr</td><td>25</td></tr>
+        </table>
+    </section>
+
+    <!-- Gráficos -->
+    <section id="estadisticas">
+        <h2>Gráficos de Estadísticas</h2>
+        <canvas id="golesChart"></canvas>
+        <canvas id="posesionChart" style="margin-top:20px;"></canvas>
+    </section>
+
+    <!-- Noticias -->
+    <section id="noticias">
+        <h2>Noticias</h2>
+        <div contenteditable="true" class="editable" id="noticias-content">
+            <p>[27/10/2025] Messi marca un hat-trick en el último partido de la liga.</p>
+            <p class="important">[25/10/2025] Cristiano Ronaldo alcanza los 800 goles en su carrera profesional.</p>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Guardar y cargar cambios
+    const guardar = document.getElementById("guardar");
+    const tablas = ["tabla-equipos","tabla-jugadores","tabla-clasificacion","tabla-ranking","noticias-content"];
+    guardar.addEventListener("click", () => {
+        tablas.forEach(id => localStorage.setItem(id, document.getElementById(id).innerHTML));
+        alert("✅ Cambios guardados!");
+    });
+    window.onload = () => {
+        tablas.forEach(id => {
+            if(localStorage.getItem(id)) document.getElementById(id).innerHTML = localStorage.getItem(id);
+        });
+    }
+
+    // Filtro dinámico de jugadores
+    const filtro = document.getElementById("filtro-jugadores");
+    filtro.addEventListener("keyup", () => {
+        const texto = filtro.value.toLowerCase();
+        const filas = document.querySelectorAll("#tabla-jugadores tr");
+        filas.forEach((fila, i) => {
+            if(i===0) return;
+            const contenido = fila.innerText.toLowerCase();
+            fila.style.display = contenido.includes(texto) ? "" : "none";
+        });
+    });
+
+    // Gráficos con Chart.js
+    const golesCtx = document.getElementById('golesChart').getContext('2d');
+    const golesChart = new Chart(golesCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Messi', 'Mbappé', 'Cristiano Ronaldo'],
+            datasets: [{
+                label: 'Goles',
+                data: [30,28,25],
+                backgroundColor: ['#f4c430','#4caf50','#ff4444']
+            }]
+        },
+        options: { responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+    });
+
+    const posesionCtx = document.getElementById('posesionChart').getContext('2d');
+    const posesionChart = new Chart(posesionCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Barcelona','Real Madrid','PSG','Otros'],
+            datasets: [{ data: [52,48,50,30], backgroundColor: ['#004080','#ff0000','#0066cc','#cccccc'] }]
+        },
+        options: { responsive:true }
+    });
+</script>
+
+</body>
+</html>
